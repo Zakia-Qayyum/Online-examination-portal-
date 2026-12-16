@@ -1,0 +1,13 @@
+CREATE TABLE people(id TEXT PRIMARY KEY, campus TEXT NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL, role TEXT NOT NULL, hash TEXT, university_id TEXT, failed_attempts INTEGER DEFAULT 0, locked_until INTEGER DEFAULT 0, UNIQUE(campus,email),UNIQUE(campus,university_id));
+CREATE TABLE sections(id TEXT PRIMARY KEY, campus TEXT NOT NULL, title TEXT NOT NULL, teacher TEXT NOT NULL);
+CREATE TABLE roster(section TEXT,student TEXT,PRIMARY KEY(section,student));
+CREATE TABLE exams(id TEXT PRIMARY KEY,section TEXT NOT NULL,title TEXT NOT NULL,start INTEGER NOT NULL,end INTEGER NOT NULL,instructions TEXT NOT NULL,questions TEXT NOT NULL,published INTEGER DEFAULT 0);
+CREATE TABLE attempts(exam TEXT,student TEXT,answers TEXT DEFAULT '{}',submitted INTEGER,revision INTEGER DEFAULT 0,marks REAL,grade_seal TEXT,violations INTEGER DEFAULT 0,PRIMARY KEY(exam,student));
+CREATE TABLE sessions(token TEXT PRIMARY KEY,person TEXT NOT NULL,expires INTEGER NOT NULL,csrf TEXT NOT NULL);
+CREATE TABLE sso(state TEXT PRIMARY KEY,verifier TEXT NOT NULL,expires INTEGER NOT NULL);
+CREATE TABLE audit(id INTEGER PRIMARY KEY AUTOINCREMENT,actor TEXT,event TEXT,subject TEXT,at INTEGER,prev_hash TEXT,hash TEXT);
+CREATE TABLE violations(id INTEGER PRIMARY KEY AUTOINCREMENT,exam TEXT NOT NULL,student TEXT NOT NULL,type TEXT NOT NULL,detail TEXT,at INTEGER NOT NULL);
+CREATE INDEX exams_section ON exams(section);
+CREATE INDEX roster_student ON roster(student);
+CREATE INDEX attempts_student ON attempts(student);
+CREATE INDEX violations_exam ON violations(exam);
